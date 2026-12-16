@@ -4,15 +4,14 @@
 [![Latest release](https://img.shields.io/github/v/release/crzyc0d3r/skill-hive?label=release)](https://github.com/crzyc0d3r/skill-hive/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agent skills end up scattered: a few under `~/.claude/skills`, a few under `~/.codex/skills`, a
-copy of the same `pdf` skill edited slightly differently in three projects, and nobody knows which
-version is current. Install enough of them into one agent and two problems appear that no tool
-reports: skills with overlapping descriptions, between which the agent picks at random, and skill
-lists longer than the agent's prompt budget, so the tail silently stops triggering. On top of that,
-there is usually no evidence that a skill helps at all. Skill Hive is a desktop app and a CLI,
-sharing one Rust core, that puts every skill, subagent and slash command into one library with
-provenance, finds the right set for a job without conflicts and within budget, deploys it to each
-agent tool by link or copy, and measures a skill by running the same tasks with and without it.
+Skill Hive is a desktop app and CLI for managing agent skills, subagents
+and slash commands. Both interfaces share a Rust core.
+
+Import items from your tools and projects into a library that records their
+sources and revisions. Select a set that fits the agent's prompt budget,
+check for overlapping descriptions and deploy it by link or copy. To measure
+what a skill changes, run the same tasks with and without it.
+
 It works with the [Agent Skills](https://agentskills.io) format read by Claude Code, Codex,
 Cursor, Gemini CLI, Copilot and others.
 
@@ -322,6 +321,8 @@ switch), the same health check as `hive doctor`, re-indexing, the GitHub token a
 cache.
 
 ## How it works
+
+![Skill Hive · Architecture and data flow](docs/architecture.svg)
 
 ### Library and provenance
 

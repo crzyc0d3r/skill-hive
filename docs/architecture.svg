@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="808" height="773" viewBox="0 0 808 773" role="img" aria-labelledby="title description">
+  <title id="title">Skill Hive · Architecture and data flow</title>
+  <desc id="description">Skills, agents and commands → Import into the local library. Import into the local library → Content and metadata source, revision, tags, hash. Content and metadata source, revision, tags, hash → SQLite search index. Content and metadata source, revision, tags, hash → Deployment mode. Deployment mode → Symlink or junction Edits appear immediately (Link). Deployment mode → Independent copy Record the source hash (Copy). Independent copy Record the source hash → Compare hashes to detect stale or modified copies.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="806" height="771" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M198,76.29 C198,86.53 198,97.81 198,108.68" class="edge-bg"/><path d="M198,76.29 C198,86.53 198,97.81 198,108.68" class="edge"/><polygon class="arrow" points="201.61,108.39 198,118.69 194.4,108.39"/></g>
+    <g class="gray"><path d="M198,199.29 C198,209.53 198,220.81 198,231.69" class="edge-bg"/><path d="M198,199.29 C198,209.53 198,220.81 198,231.69" class="edge"/><polygon class="arrow" points="201.61,231.39 198,241.69 194.4,231.39"/></g>
+    <g class="gray"><path d="M174.06,322.35 C167.08,333.25 159.36,345.29 152.09,356.63" class="edge-bg"/><path d="M174.06,322.35 C167.08,333.25 159.36,345.29 152.09,356.63" class="edge"/><polygon class="arrow" points="155.15,358.54 146.55,365.26 149.08,354.65"/></g>
+    <g class="gray"><path d="M259.92,322.35 C280.5,334.76 303.51,348.64 324.49,361.29" class="edge-bg"/><path d="M259.92,322.35 C280.5,334.76 303.51,348.64 324.49,361.29" class="edge"/><polygon class="arrow" points="326.24,358.14 333.2,366.54 322.52,364.31"/></g>
+    <g class="gray"><path d="M369.87,437.42 C356.05,458.29 338.01,485.52 322.57,508.83" class="edge-bg"/><path d="M369.87,437.42 C356.05,458.29 338.01,485.52 322.57,508.83" class="edge"/><polygon class="arrow" points="325.64,510.72 316.95,517.32 319.63,506.74"/></g>
+    <g class="gray"><path d="M438,437.42 C468.18,459.34 508.02,488.29 541.11,512.32" class="edge-bg"/><path d="M438,437.42 C468.18,459.34 508.02,488.29 541.11,512.32" class="edge"/><polygon class="arrow" points="543.11,509.32 549.33,518.29 538.87,515.15"/></g>
+    <g class="gray"><path d="M604,597.3 C604,607.53 604,618.81 604,629.69" class="edge-bg"/><path d="M604,597.3 C604,607.53 604,618.81 604,629.69" class="edge"/><polygon class="arrow" points="607.61,629.4 604,639.7 600.4,629.4"/></g>
+    <g class="ink"><rect class="node" x="85.5" y="0" width="225" height="76" rx="14"/><circle class="well" cx="116.5" cy="38" r="20"/><use xlink:href="#i-code" transform="translate(103.3,24.8) scale(.55)"/><text x="219" y="32.5" class="main">Skills, agents and</text><text x="219" y="55.5" class="main">commands</text></g>
+    <g class="blue"><rect class="node" x="70.5" y="123" width="255" height="76" rx="14"/><circle class="well" cx="101.5" cy="161" r="20"/><use xlink:href="#i-stack" transform="translate(88.3,147.8) scale(.55)"/><text x="219" y="155.5" class="main">Import into the local</text><text x="219" y="178.5" class="main">library</text></g>
+    <g class="green"><rect class="node" x="44" y="246.01" width="308" height="76" rx="14"/><circle class="well" cx="75" cy="284.01" r="20"/><use xlink:href="#i-db" transform="translate(61.8,270.81) scale(.55)"/><text x="219" y="278.51" class="main">Content and metadata</text><text x="219" y="301.51" class="sub">source, revision, tags, hash</text></g>
+    <g class="green"><rect class="node" x="0" y="369.01" width="246" height="68" rx="14"/><circle class="well" cx="31" cy="403.01" r="20"/><use xlink:href="#i-db" transform="translate(17.8,389.81) scale(.55)"/><text x="144" y="409.01" class="main">SQLite search index</text></g>
+    <g class="amber"><rect class="node" x="272.5" y="369.01" width="239" height="68" rx="14"/><circle class="well" cx="303.5" cy="403.01" r="20"/><use xlink:href="#i-split" transform="translate(290.3,389.81) scale(.55)"/><text x="413" y="409.01" class="main">Deployment mode</text></g>
+    <g class="green"><rect class="node" x="142" y="521.01" width="296" height="76" rx="14"/><circle class="well" cx="173" cy="559.01" r="20"/><use xlink:href="#i-pen" transform="translate(159.8,545.81) scale(.55)"/><text x="311" y="553.51" class="main">Symlink or junction</text><text x="311" y="576.51" class="sub">Edits appear immediately</text></g>
+    <g class="green"><rect class="node" x="464.5" y="521.01" width="279" height="76" rx="14"/><circle class="well" cx="495.5" cy="559.01" r="20"/><use xlink:href="#i-db" transform="translate(482.3,545.81) scale(.55)"/><text x="625" y="553.51" class="main">Independent copy</text><text x="625" y="576.51" class="sub">Record the source hash</text></g>
+    <g class="violet"><rect class="node" x="452.5" y="644.01" width="303" height="76" rx="14"/><circle class="well" cx="483.5" cy="682.01" r="20"/><use xlink:href="#i-scale" transform="translate(470.3,668.81) scale(.55)"/><text x="625" y="676.51" class="main">Compare hashes to detect</text><text x="625" y="699.51" class="sub">stale or modified copies</text></g>
+    <g class="gray"><rect class="pill" x="357.14" y="464" width="54" height="30" rx="10"/><text x="384.14" y="484.6" class="badge">Link</text></g>
+    <g class="gray"><rect class="pill" x="520.99" y="464" width="62" height="30" rx="10"/><text x="551.99" y="484.6" class="badge">Copy</text></g>
+  </g>
+</svg>
